@@ -311,8 +311,20 @@ button {
 
 .footer {
   margin-top: auto;
-  padding: 52px 0 64px;
-  border-top: 1px solid #a6b800;
+  padding: 220px 0 64px;
+  background-image: linear-gradient(
+    180deg,
+    #000 0,
+    #020300 24px,
+    #060900 48px,
+    #0f1400 72px,
+    #1d2800 96px,
+    #344500 120px,
+    #526900 144px,
+    #7f9900 168px,
+    #b2d100 192px,
+    #d7f000 216px
+  );
 }
 
 .footer-sisalto {
@@ -407,7 +419,7 @@ a:focus-visible {
   }
 
   .footer {
-    padding-bottom: 48px;
+    padding: 220px 0 48px;
   }
 
 }
@@ -479,7 +491,7 @@ a:focus-visible {
 }
 
 .footer {
-  background: #d7f000;
+  background-color: #d7f000;
   color: #111300;
 }
 
