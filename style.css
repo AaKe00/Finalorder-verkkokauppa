@@ -1,0 +1,1043 @@
+:root {
+  color-scheme: dark;
+  color: #f5f5f5;
+  background: #000000;
+  font-family: Arial, Helvetica, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+.rajaus {
+  width: min(1120px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.header-sisalto {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  text-decoration: none;
+}
+
+.logo span {
+  display: inline-block;
+  margin-left: 3px;
+  font-size: 9px;
+  vertical-align: top;
+  letter-spacing: 0;
+}
+
+.paavalikko {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.paavalikko a {
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ylatunniste {
+  margin: 0 0 15px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.paalinkki,
+.painike {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.paalinkki:hover,
+.painike:hover {
+  transform: translateY(-1px);
+}
+
+.tuotesivu {
+  flex: 1;
+}
+
+.tuotesivu .tuotteet {
+  padding-block: 62px 90px;
+}
+
+.tuotetietosivu .osio-otsikko {
+  margin-bottom: 30px;
+}
+
+.makuvalinta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 0;
+  border: 0;
+}
+
+.makuvalinta legend {
+  width: 100%;
+  margin-bottom: 0;
+  color: #f5f5f5;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.makuvaihtoehto {
+  position: relative;
+  cursor: pointer;
+}
+
+.makuvaihtoehto input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.makuvaihtoehto span {
+  display: block;
+  min-width: 112px;
+  padding: 11px 16px;
+  border: 1px solid #454545;
+  border-radius: 3px;
+  background: #0a0a0a;
+  color: #f2f2f2;
+  font-size: 12px;
+  font-weight: 750;
+  text-align: center;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.makuvaihtoehto input:checked + span {
+  border-color: #e11d32;
+  background: #e11d32;
+  color: #fff;
+}
+
+.makuvaihtoehto input:focus-visible + span {
+  outline: 3px solid #ff3347;
+  outline-offset: 3px;
+}
+
+.ainesosat {
+  margin-top: 56px;
+  padding: clamp(24px, 4vw, 36px);
+  border: 1px solid #303030;
+  border-radius: 8px;
+  background: #050505;
+}
+
+.ainesosat h2 {
+  margin: 0 0 18px;
+  color: #f5f5f5;
+  font-size: clamp(25px, 3vw, 32px);
+}
+
+.ainesosa-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 0 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ainesosa-lista li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid #262626;
+  color: #ddd;
+  font-size: 13px;
+}
+
+.ainesosa-lista li span {
+  flex: 0 0 auto;
+  color: #ff3347;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.tuote-varoitus {
+  margin-top: 24px;
+  padding: 18px 20px;
+  border-left: 3px solid #ef233c;
+  background: #110508;
+  color: #eee;
+}
+
+.tuote-varoitus strong {
+  color: #ff3347;
+}
+
+.tuote-varoitus p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.osio-otsikko {
+  margin-bottom: 25px;
+}
+
+.osio-otsikko h1,
+.osio-otsikko h2 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 850;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.kortti {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.85fr) 1.15fr;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.kortti + .kortti {
+  margin-top: 24px;
+}
+
+.tuote-kuva {
+  min-height: 350px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.tuote-kuva img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tuote-sisalto {
+  align-self: center;
+  padding: clamp(25px, 5vw, 55px);
+}
+
+.tuote-luokka {
+  margin: 0 0 8px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.tuote-sisalto h2 {
+  margin: 0;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 850;
+  letter-spacing: -0.06em;
+}
+
+.tuote-iskulause {
+  margin: 5px 0 13px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tuote-kuvaus {
+  max-width: 470px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.tuote-hinta {
+  margin: 22px 0 15px;
+  font-size: 21px;
+  font-weight: 850;
+}
+
+.footer {
+  margin-top: auto;
+}
+
+.footer-sisalto {
+  min-height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 12px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #ff3347;
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .rajaus {
+    width: calc(100% - 36px);
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .kortti {
+    grid-template-columns: 1fr;
+  }
+
+  .tuote-sisalto {
+    padding: 25px 22px 28px;
+  }
+
+  .footer-sisalto {
+    min-height: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.logo {
+  color: #ef233c;
+}
+
+.paavalikko a {
+  color: #f0f0f0;
+}
+
+.paavalikko a:hover,
+.ylatunniste,
+.tuote-iskulause {
+  color: #ff3347;
+}
+
+.paalinkki,
+.painike {
+  background: #e11d32;
+  color: #fff;
+}
+
+.paalinkki:hover,
+.painike:hover {
+  background: #ef233c;
+  color: #fff;
+}
+
+.osio-otsikko h1,
+.osio-otsikko h2,
+.tuote-sisalto h2,
+.tuote-hinta {
+  color: #f5f5f5;
+}
+
+.kortti {
+  border-color: #303030;
+  background: #000000;
+  box-shadow: 0 12px 35px rgb(0 0 0 / 35%);
+}
+
+.tuote-kuva img[data-flavor="raspberry"] {
+  display: none;
+}
+
+.kortti:has(.makuvalinta input[value="raspberry"]:checked) .tuote-kuva img[data-flavor="sourworm"] {
+  display: none;
+}
+
+.kortti:has(.makuvalinta input[value="raspberry"]:checked) .tuote-kuva img[data-flavor="raspberry"] {
+  display: block;
+}
+
+.tuote-luokka,
+.tuote-kuvaus {
+  color: #b7b7b7;
+}
+
+.footer {
+  background: #000000;
+  color: #f5f5f5;
+}
+
+.footer p {
+  color: #b7b7b7;
+}
+
+::selection {
+  background: #e11d32;
+  color: #fff;
+}
+
+.header {
+  border-bottom: 1px solid #292929;
+  position: sticky;
+  z-index: 100;
+  top: 0;
+  background: rgb(0 0 0 / 95%);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 14px rgb(0 0 0 / 55%);
+}
+
+.hero-banner {
+  display: grid;
+  height: min(50vw, calc(100vh - 78px));
+  height: min(50vw, calc(100svh - 78px));
+  overflow: hidden;
+  background: #000;
+}
+
+#alku {
+  scroll-margin-top: 78px;
+}
+
+.tuotevertailu {
+  padding-block: clamp(52px, 7vw, 88px);
+  background:
+    radial-gradient(ellipse at 12% 40%, rgb(239 35 60 / 11%), transparent 42%),
+    #050505;
+}
+
+.tuotevertailu-otsikko {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.tuotevertailu-otsikko h1,
+.tuotevertailu-otsikko h2 {
+  margin: 0;
+  color: #f5f5f5;
+  font-size: clamp(30px, 4vw, 46px);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.tuotevertailu-otsikko > p:last-child {
+  margin: 10px 0 0;
+  color: #b7b7b7;
+  font-size: clamp(14px, 2vw, 19px);
+}
+
+.tuotevertailu-kortit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.vertailukortti {
+  --vertailu-reuna: #888;
+  padding: clamp(22px, 3vw, 38px);
+  border: 1px solid var(--vertailu-reuna);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgb(255 255 255 / 5%), rgb(255 255 255 / 1%));
+  box-shadow: 0 12px 34px rgb(0 0 0 / 28%);
+}
+
+.vertailukortti--finalorder {
+  --vertailu-reuna: #ef233c;
+  background: linear-gradient(145deg, rgb(239 35 60 / 14%), #080808 70%);
+  box-shadow: 0 0 28px rgb(239 35 60 / 12%);
+}
+
+.vertailukortti h2,
+.vertailukortti h3 {
+  margin: 0;
+  color: var(--vertailu-reuna);
+  font-size: clamp(21px, 2.5vw, 30px);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.vertailukortti-alaotsikko {
+  margin: 4px 0 14px;
+  color: #b7b7b7;
+  font-size: 14px;
+}
+
+.vertailukortti ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vertailukortti li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 2px;
+  border-bottom: 1px solid color-mix(in srgb, var(--vertailu-reuna) 55%, transparent);
+  color: #f0f0f0;
+  font-size: 14px;
+}
+
+.vertailukortti li strong {
+  text-align: right;
+}
+
+.vertailukortti-stimfree-note {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgb(215 240 0 / 35%);
+  color: #d7f000;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tuotevertailu-lahde {
+  margin: 22px 0 0;
+  color: #999;
+  font-size: 12px;
+  text-align: center;
+}
+
+.etusivu-tuotteet {
+  padding-block: clamp(48px, 7vw, 88px);
+}
+
+.etusivu-tuotteiden-otsikko {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.etusivu-tuotteiden-otsikko h1,
+.etusivu-tuotteiden-otsikko h2 {
+  margin: 0;
+  color: #f5f5f5;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 850;
+  letter-spacing: -0.06em;
+}
+
+.etusivu-tuotteiden-otsikko > p:last-child {
+  margin: 12px 0 0;
+  color: #b7b7b7;
+  font-size: 15px;
+}
+
+.etusivu-tuotekortit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.etusivu-tuotekortti {
+  --kortti-korostus: #ef233c;
+  --kortti-hehku: rgb(239 35 60 / 18%);
+  --kortti-nappiteksti: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #303030;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #101010, #050505 72%);
+  box-shadow: 0 12px 35px rgb(0 0 0 / 35%);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.yhteystiedot-sivu {
+  flex: 1;
+}
+
+.yhteystiedot {
+  padding-block: 72px 100px;
+}
+
+.yhteystieto-kortit {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.yhteystieto-kortti {
+  min-height: 190px;
+  padding: clamp(22px, 3vw, 32px);
+  border: 1px solid #303030;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #101010, #050505 72%);
+}
+
+.yhteystieto-kortti h2 {
+  margin: 0 0 12px;
+  color: #ff3347;
+  font-size: 15px;
+}
+
+.yhteystieto-kortti p,
+.yhteystieto-kortti address {
+  margin: 0;
+  color: #f5f5f5;
+  font-size: 14px;
+  font-style: normal;
+  line-height: 1.7;
+}
+
+.yhteystieto-kortti a {
+  color: #f5f5f5;
+  overflow-wrap: anywhere;
+  text-underline-offset: 3px;
+}
+
+.yhteystieto-kortti a:hover {
+  color: #ff3347;
+}
+
+.yhteydenottolomake {
+  display: grid;
+  gap: 20px;
+  margin-top: 24px;
+  padding: clamp(22px, 4vw, 36px);
+  border: 1px solid #303030;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #101010, #050505 72%);
+}
+
+.yhteydenottolomake-otsikko h2 {
+  margin: 0;
+  color: #f5f5f5;
+  font-size: clamp(22px, 3vw, 30px);
+}
+
+.yhteydenottolomake-otsikko p {
+  margin: 8px 0 0;
+  color: #b7b7b7;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.yhteydenottolomake-kentta {
+  display: grid;
+  gap: 8px;
+}
+
+.yhteydenottolomake-kentta label {
+  color: #f5f5f5;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.yhteydenottolomake-kentta input,
+.yhteydenottolomake-kentta textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #444;
+  border-radius: 4px;
+  background: #080808;
+  color: #f5f5f5;
+  font: inherit;
+}
+
+.yhteydenottolomake-kentta textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.yhteydenottolomake-kentta input:focus,
+.yhteydenottolomake-kentta textarea:focus {
+  border-color: #ff3347;
+  outline: 2px solid rgb(255 51 71 / 35%);
+  outline-offset: 1px;
+}
+
+.yhteydenottolomake-laheta {
+  justify-self: start;
+}
+
+.etusivu-tuotekortti--stimfree {
+  --kortti-korostus: #d7f000;
+  --kortti-hehku: rgb(215 240 0 / 16%);
+  --kortti-nappiteksti: #080808;
+}
+
+.etusivu-tuotekortti:hover {
+  transform: translateY(-4px);
+  border-color: var(--kortti-korostus);
+  box-shadow: 0 14px 36px var(--kortti-hehku);
+}
+
+.etusivu-tuotekuva {
+  display: grid;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #171717, #000 72%);
+}
+
+.etusivu-tuotekuva img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 180ms ease;
+}
+
+.etusivu-tuotekortti:hover .etusivu-tuotekuva img {
+  transform: scale(1.025);
+}
+
+.etusivu-tuotesisalto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(20px, 3vw, 30px);
+}
+
+.etusivu-tuotetyyppi {
+  margin: 0 0 8px;
+  color: var(--kortti-korostus);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.etusivu-tuotesisalto h2,
+.etusivu-tuotesisalto h3 {
+  margin: 0;
+  color: #f5f5f5;
+  font-size: clamp(21px, 2.5vw, 28px);
+  font-weight: 850;
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+  min-height: 2.3em;
+}
+
+.etusivu-makutunnisteet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.etusivu-makutunnisteet span {
+  padding: 6px 10px;
+  border: 1px solid var(--kortti-korostus);
+  border-radius: 999px;
+  color: #f5f5f5;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.etusivu-tuotekuvaus {
+  margin: 14px 0 0;
+  color: #b7b7b7;
+  font-size: 13px;
+}
+
+.etusivu-tuotehinta {
+  margin: 18px 0;
+  color: #f5f5f5;
+  font-size: 22px;
+  font-weight: 850;
+}
+
+.etusivu-tuotelinkki {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 18px;
+  border-radius: 3px;
+  background: var(--kortti-korostus);
+  color: var(--kortti-nappiteksti);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 150ms ease, filter 150ms ease;
+  margin-top: auto;
+}
+
+.etusivu-tuotelinkki:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.12);
+}
+
+.etusivu-tuotelinkki:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.etusivu-loppuvideo {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto clamp(48px, 7vw, 88px);
+  overflow: hidden;
+  border: 1px solid #303030;
+  border-radius: 10px;
+  background: #000;
+  box-shadow: 0 12px 35px rgb(0 0 0 / 35%);
+}
+
+.etusivu-loppuvideo-sisalto {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-banner .hero-kuva {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 650px) {
+  #alku {
+    scroll-margin-top: 68px;
+  }
+
+  .tuotevertailu-kortit {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .vertailukortti li {
+    font-size: 13px;
+  }
+
+  .hero-banner {
+    height: min(50vw, calc(100vh - 68px));
+    height: min(50vw, calc(100svh - 68px));
+  }
+
+  .header-sisalto {
+    min-height: 66px;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .paavalikko {
+    display: flex;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(6px, 1.8vw, 12px);
+    padding: 0;
+  }
+
+  .paavalikko a {
+    padding: 6px 0;
+    border-top: 0;
+    font-size: clamp(8px, 2.6vw, 11px);
+    white-space: nowrap;
+  }
+
+  .etusivu-tuotekortit {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .yhteystieto-kortit {
+    grid-template-columns: 1fr;
+  }
+
+  .yhteystiedot {
+    padding-block: 52px 70px;
+  }
+}
+
+/* FAQ */
+.ukk-ohituslinkki {
+  position: fixed;
+  z-index: 101;
+  top: 10px;
+  left: 10px;
+  padding: 12px 16px;
+  transform: translateY(calc(-100% - 20px));
+  border-radius: 3px;
+  background: #e11d32;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ukk-ohituslinkki:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  transform: none;
+}
+
+.ukk-header .paavalikko a {
+  min-width: 24px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ukk-sivu {
+  flex: 1;
+  scroll-margin-top: 78px;
+}
+
+.ukk-sisalto {
+  padding-block: 62px 90px;
+}
+
+.ukk-sisalto .osio-otsikko {
+  margin-bottom: 18px;
+}
+
+.ukk-johdanto {
+  margin: 0 0 24px;
+  color: #b7b7b7;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.ukk-lista {
+  display: grid;
+  gap: 12px;
+}
+
+.ukk-kohta {
+  border: 1px solid #303030;
+  border-radius: 8px;
+  background: #080808;
+}
+
+.ukk-kohta summary {
+  position: relative;
+  padding: 18px 58px 18px 20px;
+  color: #f5f5f5;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+  list-style: none;
+}
+
+.ukk-kohta summary::-webkit-details-marker {
+  display: none;
+}
+
+.ukk-kohta summary::after {
+  position: absolute;
+  top: 50%;
+  right: 22px;
+  color: #ff3347;
+  font-size: 22px;
+  line-height: 1;
+  content: "+";
+  transform: translateY(-50%);
+}
+
+.ukk-kohta[open] > summary {
+  border-bottom: 1px solid #303030;
+}
+
+.ukk-kohta[open] > summary::after {
+  content: "−";
+}
+
+.ukk-kohta summary:focus-visible {
+  outline: 3px solid #ff3347;
+  outline-offset: 3px;
+}
+
+.ukk-vastaus {
+  padding: 0 20px 16px;
+}
+
+.ukk-vastaus p {
+  margin: 14px 0 0;
+  color: #b7b7b7;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.ukk-vastaus a {
+  color: #f5f5f5;
+  text-underline-offset: 3px;
+}
+
+.ukk-vastaus a:hover {
+  color: #ff3347;
+}
+
+@media (max-width: 650px) {
+  .ukk-sivu {
+    scroll-margin-top: 68px;
+  }
+
+  .ukk-sisalto {
+    padding-block: 52px 70px;
+  }
+
+  .ukk-kohta summary {
+    padding: 16px 48px 16px 16px;
+  }
+
+  .ukk-vastaus {
+    padding: 0 16px 16px;
+  }
+}
